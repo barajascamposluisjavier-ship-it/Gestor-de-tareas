@@ -115,6 +115,7 @@ app.put("/tareas/:id", async (req, res) => {
   }
 });
 */
+/*
 app.delete("/tareas/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -142,9 +143,7 @@ app.delete("/tareas/:id", async (req, res) => {
     });
   }
 });
-
-
-
+*/
 
 app.listen(3000, () => {
   console.log("Servidor en http://localhost:3000");

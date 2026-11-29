@@ -107,4 +107,28 @@ async function putTarea(req, res) {
   }
 }
 
-module.exports = { getTareas, getTareaPorId, postTarea, putTarea };
+async function deleteTarea(req, res) {
+  try {
+    const { id } = req.params;
+    const tarea = await tareasService.eliminarTarea(id);
+
+    if (!tarea) {
+      return res.status(404).json({
+        success: false,
+        mensaje: "Tarea no encontrada",
+      });
+    }
+
+    res.json({
+      success: true,
+      mensaje: "Tarea eliminada correctamente",
+    });
+  } catch (error) {
+    console.error("Error al intentar borrar la tarea", error);
+    res.status(500).json({
+      success: false,
+      mensaje: "No se pudo eliminar la tarea",
+    });
+  }
+}
+module.exports = { getTareas, getTareaPorId, postTarea, putTarea, deleteTarea };

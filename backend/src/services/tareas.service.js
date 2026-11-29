@@ -41,9 +41,17 @@ async function actualizarTarea(
   return resultado.rows[0];
 }
 
+async function eliminarTarea(id) {
+    const resultado = await pool.query('DELETE FROM tareas WHERE id = $1 RETURNING *', 
+        [id]
+    );
+    return resultado.rows[0];
+}
+
 module.exports = {
   obtenerTareas,
   obtenerTareaPorId,
   crearTarea,
   actualizarTarea,
+  eliminarTarea
 };

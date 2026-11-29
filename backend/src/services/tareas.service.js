@@ -1,21 +1,49 @@
-const { pool } = require('../config/db');
+const { pool } = require("../config/db");
 
 async function obtenerTareas() {
-    const resultado = await pool.query('SELECT * FROM tareas ORDER BY created_at DESC');
-    return resultado.rows;
+  const resultado = await pool.query(
+    "SELECT * FROM tareas ORDER BY created_at DESC",
+  );
+  return resultado.rows;
 }
 
 async function obtenerTareaPorId(id) {
-    const resultado = await pool.query('SELECT * FROM tareas WHERE id = $1', [id]);
-    return resultado.rows[0];
+  const resultado = await pool.query("SELECT * FROM tareas WHERE id = $1", [
+    id,
+  ]);
+  return resultado.rows[0];
 }
 
-async function crearTarea({user_id, title, description, category, limit_date}) {
-    const resultado = await pool.query('INSERT INTO tareas (user_id, title, description, category, limit_date) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-        [user_id, title, description, category, limit_date]
-    );
+async function crearTarea({
+  user_id,
+  title,
+  description,
+  category,
+  limit_date,
+}) {
+  const resultado = await pool.query(
+    "INSERT INTO tareas (user_id, title, description, category, limit_date) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+    [user_id, title, description, category, limit_date],
+  );
 
-    return resultado.rows[0];
+  return resultado.rows[0];
 }
 
-module.exports = { obtenerTareas, obtenerTareaPorId, crearTarea };
+async function actualizarTarea(
+  id,
+  { title, description, category, limit_date, completed },
+) {
+  const resultado = await pool.query(
+    "UPDATE tareas SET title = $1, description = $2, category = $3, limit_date = $4, completed = $5 WHERE id = $6 RETURNING *",
+    [title, description, category, limit_date, completed, id],
+  );
+
+  return resultado.rows[0];
+}
+
+module.exports = {
+  obtenerTareas,
+  obtenerTareaPorId,
+  crearTarea,
+  actualizarTarea,
+};

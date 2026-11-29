@@ -78,6 +78,7 @@ app.get("/tareas", async (req, res) => {
   }
 });
 */
+/*
 app.put("/tareas/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -113,7 +114,7 @@ app.put("/tareas/:id", async (req, res) => {
     });
   }
 });
-
+*/
 app.delete("/tareas/:id", async (req, res) => {
   try {
     const { id } = req.params;

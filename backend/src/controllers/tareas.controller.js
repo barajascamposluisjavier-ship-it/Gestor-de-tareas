@@ -44,7 +44,6 @@ async function getTareaPorId(req, res) {
 async function postTarea(req, res) {
   try {
     const { user_id, title, description, category, limit_date } = req.body;
-    
 
     if (!user_id || !title) {
       return res.status(400).json({
@@ -56,17 +55,56 @@ async function postTarea(req, res) {
     const tarea = await tareasService.crearTarea(req.body);
     res.status(201).json({
       success: true,
-      mensaje: 'Se guardo la tarea correctamente',
-      tarea: tarea
+      mensaje: "Se guardo la tarea correctamente",
+      tarea: tarea,
     });
-
   } catch (error) {
-    console.error('Error al crear la tarea', error);
+    console.error("Error al crear la tarea", error);
     res.status(500).json({
       success: false,
-      mensaje: 'No se pudo crear la tarea'
+      mensaje: "No se pudo crear la tarea",
     });
   }
 }
 
-module.exports = { getTareas, getTareaPorId, postTarea };
+async function putTarea(req, res) {
+  try {
+    const { id } = req.params;
+    const { title, description, category, limit_date, completed } = req.body;
+
+    if (!title) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "Falta el dato obligatorio: title",
+      });
+    }
+
+    const tarea = await tareasService.actualizarTarea(id, {
+      title,
+      description,
+      category,
+      limit_date,
+      completed,
+    });
+
+    if (!tarea) {
+      return res.status(404).json({
+        success: false,
+        mensaje: "Tarea no encontrada",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      tarea: tarea,
+    });
+  } catch (error) {
+    console.error("Error al modificar la tarea", error);
+    res.status(500).json({
+      success: false,
+      mensaje: "No se pudo modificar la tarea",
+    });
+  }
+}
+
+module.exports = { getTareas, getTareaPorId, postTarea, putTarea };

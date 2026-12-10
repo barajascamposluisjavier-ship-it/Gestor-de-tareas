@@ -18,7 +18,15 @@ async function getTareas(req, res) {
 
 async function getTareaPorId(req, res) {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
+
+    if (id <= 0 || !Number.isInteger(id)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "El ID debe ser número entero positivo",
+      });
+    }
+
     const tarea = await tareasService.obtenerTareaPorId(id);
 
     if (!tarea) {
@@ -69,8 +77,15 @@ async function postTarea(req, res) {
 
 async function putTarea(req, res) {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
     const { title, description, category, limit_date, completed } = req.body;
+
+    if (id <= 0 || !Number.isInteger(id)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "El ID debe ser número entero positivo",
+      });
+    }
 
     if (!title) {
       return res.status(400).json({
@@ -109,7 +124,15 @@ async function putTarea(req, res) {
 
 async function deleteTarea(req, res) {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
+
+    if (id <= 0 || !Number.isInteger(id)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "El ID debe ser número entero positivo",
+      });
+    }
+
     const tarea = await tareasService.eliminarTarea(id);
 
     if (!tarea) {

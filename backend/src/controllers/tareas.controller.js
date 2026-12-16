@@ -1,5 +1,17 @@
 const tareasService = require("../services/tareas.service");
 
+function esIdValido(id) {
+  return Number.isInteger(id) && id > 0;
+}
+
+function esTextoValido(texto) {
+  return typeof texto === "string" && texto.trim() !== "";
+}
+
+function esFechaValida(fecha) {
+  return typeof fecha === 'string' && !isNaN(new Date(fecha)) &&  /^\d{4}-\d{2}-\d{2}$/.test(fecha);
+}
+
 async function getTareas(req, res) {
   try {
     const resultados = await tareasService.obtenerTareas();
@@ -53,17 +65,34 @@ async function postTarea(req, res) {
   try {
     const { user_id, title, description, category, limit_date } = req.body;
 
-    if (!user_id || !title) {
+    const userId = Number(user_id);
+
+    if (!esIdValido(userId)) {
       return res.status(400).json({
         success: false,
-        mensaje: "Faltan datos obligatorios user_id y title",
+        mensaje: "user_id debe ser un entero positivo",
       });
     }
 
-    const tarea = await tareasService.crearTarea(req.body);
+    if (!esTextoValido(title)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "Title debe ser texto y no estar vacío",
+      });
+    }
+
+    if (limit_date !== undefined && limit_date !== null && !esFechaValida(limit_date)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "limit_date debe tener formato YYYY-MM-DD y ser una fecha válida",
+      });
+    }
+
+    const tarea = await tareasService.crearTarea({ user_id: userId, title, description, category, limit_date });
+
     res.status(201).json({
       success: true,
-      mensaje: "Se guardo la tarea correctamente",
+      mensaje: "Se guardó la tarea correctamente",
       tarea: tarea,
     });
   } catch (error) {
@@ -78,7 +107,7 @@ async function postTarea(req, res) {
 async function putTarea(req, res) {
   try {
     const id = Number(req.params.id);
-    const { title, description, category, limit_date, completed } = req.body;
+    const { title, description, category, limit_date} = req.body;
 
     if (id <= 0 || !Number.isInteger(id)) {
       return res.status(400).json({
@@ -87,10 +116,17 @@ async function putTarea(req, res) {
       });
     }
 
-    if (!title) {
+    if (!esTextoValido(title)) {
       return res.status(400).json({
         success: false,
-        mensaje: "Falta el dato obligatorio: title",
+        mensaje: "Title debe ser texto y no estar vacío",
+      });
+    }
+
+    if (limit_date !== undefined && limit_date !== null && !esFechaValida(limit_date)) {
+      return res.status(400).json({
+        success: false,
+        mensaje: "limit_date debe tener formato YYYY-MM-DD y ser una fecha válida",
       });
     }
 
@@ -99,7 +135,6 @@ async function putTarea(req, res) {
       description,
       category,
       limit_date,
-      completed,
     });
 
     if (!tarea) {

@@ -23,7 +23,7 @@ async function crearTarea({
 }) {
   const resultado = await pool.query(
     "INSERT INTO tareas (user_id, title, description, category, limit_date) VALUES ($1, $2, $3, $4, $5) RETURNING *",
-    [user_id, title, description, category, limit_date],
+    [user_id, title, description, category, limit_date ],
   );
 
   return resultado.rows[0];
@@ -31,11 +31,11 @@ async function crearTarea({
 
 async function actualizarTarea(
   id,
-  { title, description, category, limit_date, completed },
+  { title, description, category, limit_date},
 ) {
   const resultado = await pool.query(
-    "UPDATE tareas SET title = $1, description = $2, category = $3, limit_date = $4, completed = $5 WHERE id = $6 RETURNING *",
-    [title, description, category, limit_date, completed, id],
+    "UPDATE tareas SET title = $1, description = $2, category = $3, limit_date = $4 WHERE id = $5 RETURNING *",
+    [title, description, category, limit_date, id],
   );
 
   return resultado.rows[0];

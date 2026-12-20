@@ -48,10 +48,18 @@ async function eliminarTarea(id) {
     return resultado.rows[0];
 }
 
+async function actualizarCompletada(id, completed) {
+  const resultado = await pool.query('UPDATE tareas SET completed = $1 WHERE id = $2 RETURNING *',
+    [completed, id]
+  );
+  return resultado.rows[0];
+}
+
 module.exports = {
   obtenerTareas,
   obtenerTareaPorId,
   crearTarea,
   actualizarTarea,
-  eliminarTarea
+  eliminarTarea,
+  actualizarCompletada
 };

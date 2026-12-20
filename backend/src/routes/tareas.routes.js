@@ -7,6 +7,7 @@ const {
   postTarea,
   putTarea,
   deleteTarea,
+  patchCompletada,
 } = require("../controllers/tareas.controller");
 
 router.get("/", getTareas);
@@ -18,5 +19,7 @@ router.post("/", postTarea);
 router.put("/:id", putTarea);
 
 router.delete("/:id", deleteTarea);
+
+router.patch("/:id/completed", patchCompletada);
 
 module.exports = router;

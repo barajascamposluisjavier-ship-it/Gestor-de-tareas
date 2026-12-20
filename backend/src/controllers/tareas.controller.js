@@ -189,4 +189,46 @@ async function deleteTarea(req, res) {
     });
   }
 }
-module.exports = { getTareas, getTareaPorId, postTarea, putTarea, deleteTarea };
+
+async function patchCompletada(req, res) {
+  try {
+    const id = Number(req.params.id);
+    const { completed } = req.body || {}; 
+
+    if(!esIdValido(id)){
+      return res.status(400).json({
+        success: false,
+        mensaje: "id debe ser un entero positivo"
+      });
+    }
+
+    if (typeof completed !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        mensaje: "completed debe ser true o false"
+      });
+    }
+
+    const completado = await tareasService.actualizarCompletada(id, completed);
+
+    if (!completado) {
+      return res.status(404).json({
+        success: false,
+        mensaje: "Tarea no encontrada"
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      tarea: completado
+    });
+  } catch (error) {
+    console.error("Error al completar la tarea", error);
+    res.status(500).json({
+      success: false,
+      mensaje: "No se pudo completar la tarea"
+    });
+  }
+}
+
+module.exports = { getTareas, getTareaPorId, postTarea, putTarea, deleteTarea, patchCompletada };

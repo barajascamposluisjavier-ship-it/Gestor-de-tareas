@@ -1,11 +1,14 @@
 const express = require('express');
 const app = express();
 const { pool } = require('./src/config/db');
-const  tareasRoutes = require('./src/routes/tareas.routes')
+const  tareasRoutes = require('./src/routes/tareas.routes');
+const authRoutes = require('./src/routes/auth.routes');
 
 app.use(express.json());
 
 app.use('/tareas', tareasRoutes);
+
+app.use('/auth', authRoutes);
 
 app.get("/", (req, res) => {
   res.send("Hola el servidor funciona");

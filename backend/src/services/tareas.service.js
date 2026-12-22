@@ -1,5 +1,6 @@
 const { pool } = require("../config/db");
 
+
 async function obtenerTareas() {
   const resultado = await pool.query(
     "SELECT * FROM tareas ORDER BY created_at DESC",
@@ -61,5 +62,5 @@ module.exports = {
   crearTarea,
   actualizarTarea,
   eliminarTarea,
-  actualizarCompletada
+  actualizarCompletada,
 };
